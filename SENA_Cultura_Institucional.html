@@ -1,0 +1,1280 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SENA - Cultura Institucional</title>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;600;700;800;900&family=Open+Sans:wght@400;600&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --sena-green: #39A900;
+            --sena-dark-green: #2D7A00;
+            --sena-yellow: #FFCC00;
+            --sena-orange: #FF6B35;
+            --light-bg: #F8FBF5;
+            --white: #FFFFFF;
+            --dark-text: #1A1A1A;
+            --gray-text: #4A4A4A;
+        }
+
+        body {
+            font-family: 'Open Sans', sans-serif;
+            background: var(--light-bg);
+            color: var(--dark-text);
+            overflow-x: hidden;
+        }
+
+        h1, h2, h3, h4 {
+            font-family: 'Montserrat', sans-serif;
+            font-weight: 800;
+        }
+
+        /* ========== SLIDER SYSTEM ========== */
+        .presentation-container {
+            position: relative;
+            width: 100%;
+            height: 100vh;
+            overflow: hidden;
+        }
+
+        .slide {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            opacity: 0;
+            transform: translateX(100px);
+            transition: all 0.8s cubic-bezier(0.4, 0, 0.2, 1);
+            pointer-events: none;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 40px;
+        }
+
+        .slide.active {
+            opacity: 1;
+            transform: translateX(0);
+            pointer-events: all;
+        }
+
+        .slide.prev {
+            transform: translateX(-100px);
+            opacity: 0;
+        }
+
+        /* ========== NAVIGATION ========== */
+        .nav-dots {
+            position: fixed;
+            right: 30px;
+            top: 50%;
+            transform: translateY(-50%);
+            z-index: 1000;
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
+
+        .nav-dot {
+            width: 14px;
+            height: 14px;
+            border-radius: 50%;
+            background: rgba(57, 169, 0, 0.3);
+            cursor: pointer;
+            transition: all 0.3s ease;
+            border: 2px solid transparent;
+        }
+
+        .nav-dot:hover, .nav-dot.active {
+            background: var(--sena-green);
+            transform: scale(1.3);
+            border-color: var(--sena-yellow);
+        }
+
+        .nav-arrows {
+            position: fixed;
+            bottom: 30px;
+            left: 50%;
+            transform: translateX(-50%);
+            z-index: 1000;
+            display: flex;
+            gap: 20px;
+        }
+
+        .arrow-btn {
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            background: var(--sena-green);
+            color: white;
+            border: none;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 20px;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 15px rgba(57, 169, 0, 0.3);
+        }
+
+        .arrow-btn:hover {
+            background: var(--sena-dark-green);
+            transform: scale(1.1);
+        }
+
+        .slide-counter {
+            position: fixed;
+            bottom: 40px;
+            right: 40px;
+            z-index: 1000;
+            font-family: 'Montserrat', sans-serif;
+            font-weight: 700;
+            font-size: 18px;
+            color: var(--sena-green);
+        }
+
+        /* ========== SLIDE 1: PORTADA ========== */
+        .slide-portada {
+            background: linear-gradient(135deg, #F8FBF5 0%, #E8F5E0 50%, #D4EDDA 100%);
+        }
+
+        .portada-content {
+            text-align: center;
+            max-width: 900px;
+        }
+
+        .sena-logo-anim {
+            width: 180px;
+            height: 180px;
+            margin: 0 auto 30px;
+            position: relative;
+        }
+
+        .sena-logo-anim svg {
+            width: 100%;
+            height: 100%;
+            animation: float 3s ease-in-out infinite;
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-15px); }
+        }
+
+        .portada-title {
+            font-size: clamp(2.5rem, 6vw, 5rem);
+            color: var(--sena-green);
+            line-height: 1.1;
+            margin-bottom: 15px;
+            text-transform: uppercase;
+            letter-spacing: 3px;
+        }
+
+        .portada-subtitle {
+            font-size: clamp(1.2rem, 3vw, 2rem);
+            color: var(--gray-text);
+            font-weight: 300;
+            margin-bottom: 40px;
+        }
+
+        .portada-tagline {
+            display: inline-block;
+            background: var(--sena-yellow);
+            color: var(--dark-text);
+            padding: 12px 35px;
+            border-radius: 50px;
+            font-weight: 700;
+            font-size: 1.1rem;
+            box-shadow: 0 4px 20px rgba(255, 204, 0, 0.4);
+            animation: pulse 2s infinite;
+        }
+
+        @keyframes pulse {
+            0%, 100% { box-shadow: 0 4px 20px rgba(255, 204, 0, 0.4); }
+            50% { box-shadow: 0 4px 30px rgba(255, 204, 0, 0.7); }
+        }
+
+        .scroll-hint {
+            position: absolute;
+            bottom: 100px;
+            left: 50%;
+            transform: translateX(-50%);
+            animation: bounce 2s infinite;
+            color: var(--sena-green);
+            font-size: 30px;
+        }
+
+        @keyframes bounce {
+            0%, 100% { transform: translateX(-50%) translateY(0); }
+            50% { transform: translateX(-50%) translateY(-10px); }
+        }
+
+        /* ========== SLIDE 2: HISTORIA (TIMELINE) ========== */
+        .slide-historia {
+            background: var(--white);
+        }
+
+        .timeline-container {
+            max-width: 1100px;
+            width: 100%;
+        }
+
+        .section-header {
+            text-align: center;
+            margin-bottom: 50px;
+        }
+
+        .section-header h2 {
+            font-size: clamp(2rem, 4vw, 3rem);
+            color: var(--sena-green);
+            margin-bottom: 10px;
+        }
+
+        .section-header .accent-line {
+            width: 80px;
+            height: 4px;
+            background: var(--sena-yellow);
+            margin: 0 auto;
+            border-radius: 2px;
+        }
+
+        .timeline {
+            position: relative;
+            padding: 20px 0;
+        }
+
+        .timeline::before {
+            content: '';
+            position: absolute;
+            left: 50%;
+            top: 0;
+            bottom: 0;
+            width: 4px;
+            background: linear-gradient(to bottom, var(--sena-green), var(--sena-yellow));
+            transform: translateX(-50%);
+            border-radius: 2px;
+        }
+
+        .timeline-item {
+            display: flex;
+            justify-content: flex-end;
+            padding-right: 50%;
+            position: relative;
+            margin-bottom: 40px;
+        }
+
+        .timeline-item:nth-child(even) {
+            justify-content: flex-start;
+            padding-right: 0;
+            padding-left: 50%;
+        }
+
+        .timeline-content {
+            background: var(--light-bg);
+            padding: 25px;
+            border-radius: 15px;
+            max-width: 400px;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.08);
+            border-left: 4px solid var(--sena-green);
+            position: relative;
+            transition: transform 0.3s ease;
+        }
+
+        .timeline-item:nth-child(even) .timeline-content {
+            border-left: none;
+            border-right: 4px solid var(--sena-green);
+        }
+
+        .timeline-content:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 30px rgba(0,0,0,0.12);
+        }
+
+        .timeline-year {
+            position: absolute;
+            left: 50%;
+            transform: translateX(-50%);
+            background: var(--sena-green);
+            color: white;
+            padding: 8px 20px;
+            border-radius: 20px;
+            font-weight: 700;
+            font-family: 'Montserrat', sans-serif;
+            z-index: 10;
+            box-shadow: 0 3px 10px rgba(57, 169, 0, 0.3);
+        }
+
+        .timeline-content h3 {
+            color: var(--sena-green);
+            font-size: 1.3rem;
+            margin-bottom: 8px;
+        }
+
+        .timeline-content p {
+            color: var(--gray-text);
+            font-size: 0.95rem;
+            line-height: 1.6;
+        }
+
+        /* ========== SLIDE 3: MISIÓN Y VISIÓN (CARDS) ========== */
+        .slide-mision {
+            background: linear-gradient(180deg, #FFFFFF 0%, #F0F9EB 100%);
+        }
+
+        .cards-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 40px;
+            max-width: 1000px;
+            width: 100%;
+        }
+
+        .info-card {
+            background: var(--white);
+            border-radius: 20px;
+            padding: 40px;
+            box-shadow: 0 10px 40px rgba(57, 169, 0, 0.1);
+            position: relative;
+            overflow: hidden;
+            transition: all 0.4s ease;
+        }
+
+        .info-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 5px;
+            background: var(--sena-green);
+        }
+
+        .info-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 20px 50px rgba(57, 169, 0, 0.2);
+        }
+
+        .card-icon {
+            width: 70px;
+            height: 70px;
+            background: var(--light-bg);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 25px;
+            font-size: 30px;
+        }
+
+        .info-card h3 {
+            font-size: 1.8rem;
+            color: var(--sena-green);
+            margin-bottom: 15px;
+        }
+
+        .info-card p {
+            color: var(--gray-text);
+            line-height: 1.8;
+            font-size: 1rem;
+        }
+
+        .vision-card::before {
+            background: var(--sena-yellow);
+        }
+
+        .vision-card .card-icon {
+            background: #FFF8E1;
+        }
+
+        /* ========== SLIDE 4: SÍMBOLOS (INTERACTIVE) ========== */
+        .slide-simbolos {
+            background: var(--white);
+        }
+
+        .simbolos-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 30px;
+            max-width: 1000px;
+            width: 100%;
+        }
+
+        .simbolo-item {
+            background: var(--light-bg);
+            border-radius: 20px;
+            padding: 30px;
+            text-align: center;
+            cursor: pointer;
+            transition: all 0.4s ease;
+            border: 2px solid transparent;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .simbolo-item:hover {
+            border-color: var(--sena-green);
+            transform: scale(1.05);
+            box-shadow: 0 15px 40px rgba(57, 169, 0, 0.15);
+        }
+
+        .simbolo-item.active-simbolo {
+            background: var(--sena-green);
+            color: white;
+        }
+
+        .simbolo-item.active-simbolo h3,
+        .simbolo-item.active-simbolo p {
+            color: white;
+        }
+
+        .simbolo-svg {
+            width: 120px;
+            height: 120px;
+            margin: 0 auto 20px;
+        }
+
+        .simbolo-item h3 {
+            font-size: 1.3rem;
+            color: var(--sena-green);
+            margin-bottom: 10px;
+        }
+
+        .simbolo-item p {
+            color: var(--gray-text);
+            font-size: 0.9rem;
+            line-height: 1.5;
+        }
+
+        .simbolo-detail {
+            position: fixed;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%) scale(0);
+            background: white;
+            padding: 40px;
+            border-radius: 20px;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.2);
+            max-width: 500px;
+            width: 90%;
+            z-index: 2000;
+            opacity: 0;
+            transition: all 0.4s ease;
+            text-align: center;
+        }
+
+        .simbolo-detail.show {
+            transform: translate(-50%, -50%) scale(1);
+            opacity: 1;
+        }
+
+        .overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0,0,0,0.5);
+            z-index: 1999;
+            opacity: 0;
+            pointer-events: none;
+            transition: opacity 0.3s ease;
+        }
+
+        .overlay.show {
+            opacity: 1;
+            pointer-events: all;
+        }
+
+        /* ========== SLIDE 5: HIMNO (LYRICS) ========== */
+        .slide-himno {
+            background: linear-gradient(135deg, #E8F5E0 0%, #D4EDDA 100%);
+        }
+
+        .himno-container {
+            max-width: 800px;
+            width: 100%;
+            text-align: center;
+        }
+
+        .himno-header {
+            margin-bottom: 40px;
+        }
+
+        .himno-header h2 {
+            font-size: 2.5rem;
+            color: var(--sena-green);
+        }
+
+        .himno-lyrics {
+            background: var(--white);
+            padding: 40px;
+            border-radius: 20px;
+            box-shadow: 0 10px 40px rgba(0,0,0,0.08);
+            position: relative;
+        }
+
+        .lyrics-text {
+            font-family: 'Montserrat', sans-serif;
+            font-size: 1.2rem;
+            line-height: 2;
+            color: var(--dark-text);
+        }
+
+        .lyrics-text .coro {
+            color: var(--sena-green);
+            font-weight: 700;
+            font-size: 1.4rem;
+            margin-bottom: 20px;
+        }
+
+        .music-note {
+            position: absolute;
+            font-size: 40px;
+            color: var(--sena-yellow);
+            opacity: 0.3;
+        }
+
+        .note-1 { top: 20px; left: 30px; animation: float 3s infinite; }
+        .note-2 { bottom: 20px; right: 30px; animation: float 3s infinite 1s; }
+
+        /* ========== SLIDE 6: ORGANIGRAMA ========== */
+        .slide-organigrama {
+            background: var(--white);
+        }
+
+        .org-chart {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 20px;
+            max-width: 900px;
+            width: 100%;
+        }
+
+        .org-level {
+            display: flex;
+            gap: 20px;
+            flex-wrap: wrap;
+            justify-content: center;
+        }
+
+        .org-box {
+            background: var(--light-bg);
+            border: 2px solid var(--sena-green);
+            border-radius: 12px;
+            padding: 15px 25px;
+            text-align: center;
+            min-width: 180px;
+            transition: all 0.3s ease;
+            cursor: pointer;
+            position: relative;
+        }
+
+        .org-box:hover {
+            background: var(--sena-green);
+            color: white;
+            transform: translateY(-3px);
+            box-shadow: 0 8px 25px rgba(57, 169, 0, 0.3);
+        }
+
+        .org-box.top {
+            background: var(--sena-green);
+            color: white;
+            font-size: 1.2rem;
+            font-weight: 700;
+            padding: 20px 40px;
+        }
+
+        .org-connector {
+            width: 2px;
+            height: 20px;
+            background: var(--sena-green);
+        }
+
+        .org-connector-h {
+            height: 2px;
+            width: 60%;
+            background: var(--sena-green);
+            margin: 0 auto;
+        }
+
+        /* ========== SLIDE 7: EVALUACIÓN ========== */
+        .slide-evaluacion {
+            background: linear-gradient(180deg, #FFFFFF 0%, #F5F9F0 100%);
+        }
+
+        .eval-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 25px;
+            max-width: 1000px;
+            width: 100%;
+        }
+
+        .eval-card {
+            background: var(--white);
+            border-radius: 15px;
+            padding: 30px;
+            text-align: center;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.06);
+            transition: all 0.3s ease;
+            border-top: 4px solid var(--sena-green);
+        }
+
+        .eval-card:nth-child(2) { border-top-color: var(--sena-yellow); }
+        .eval-card:nth-child(3) { border-top-color: var(--sena-orange); }
+
+        .eval-card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 15px 35px rgba(0,0,0,0.1);
+        }
+
+        .eval-number {
+            width: 50px;
+            height: 50px;
+            background: var(--sena-green);
+            color: white;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 800;
+            font-size: 1.3rem;
+            margin: 0 auto 15px;
+        }
+
+        .eval-card:nth-child(2) .eval-number { background: var(--sena-yellow); color: var(--dark-text); }
+        .eval-card:nth-child(3) .eval-number { background: var(--sena-orange); }
+
+        .eval-card h3 {
+            font-size: 1.2rem;
+            color: var(--sena-green);
+            margin-bottom: 10px;
+        }
+
+        .eval-card p {
+            color: var(--gray-text);
+            font-size: 0.9rem;
+            line-height: 1.6;
+        }
+
+        /* ========== SLIDE 8: ETAPA PRODUCTIVA ========== */
+        .slide-productiva {
+            background: var(--white);
+        }
+
+        .prod-flow {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 20px;
+            max-width: 1100px;
+            width: 100%;
+        }
+
+        .prod-step {
+            background: var(--light-bg);
+            border-radius: 15px;
+            padding: 25px;
+            width: 280px;
+            text-align: center;
+            position: relative;
+            transition: all 0.3s ease;
+            border: 2px solid transparent;
+        }
+
+        .prod-step:hover {
+            border-color: var(--sena-green);
+            transform: scale(1.03);
+        }
+
+        .prod-step::after {
+            content: '→';
+            position: absolute;
+            right: -25px;
+            top: 50%;
+            transform: translateY(-50%);
+            color: var(--sena-green);
+            font-size: 24px;
+            font-weight: bold;
+        }
+
+        .prod-step:last-child::after {
+            display: none;
+        }
+
+        .prod-icon {
+            font-size: 40px;
+            margin-bottom: 15px;
+        }
+
+        .prod-step h4 {
+            color: var(--sena-green);
+            margin-bottom: 10px;
+            font-size: 1.1rem;
+        }
+
+        .prod-step p {
+            color: var(--gray-text);
+            font-size: 0.85rem;
+            line-height: 1.5;
+        }
+
+        /* ========== SLIDE 9: CIERRE ========== */
+        .slide-cierre {
+            background: linear-gradient(135deg, var(--sena-green) 0%, var(--sena-dark-green) 100%);
+            color: white;
+        }
+
+        .cierre-content {
+            text-align: center;
+            max-width: 700px;
+        }
+
+        .cierre-content h2 {
+            font-size: clamp(2rem, 5vw, 3.5rem);
+            margin-bottom: 30px;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+        }
+
+        .cierre-quote {
+            font-size: 1.5rem;
+            font-weight: 300;
+            line-height: 1.8;
+            margin-bottom: 40px;
+            font-style: italic;
+        }
+
+        .cierre-btn {
+            display: inline-block;
+            background: var(--sena-yellow);
+            color: var(--dark-text);
+            padding: 15px 40px;
+            border-radius: 50px;
+            text-decoration: none;
+            font-weight: 700;
+            font-size: 1.1rem;
+            transition: all 0.3s ease;
+            border: none;
+            cursor: pointer;
+        }
+
+        .cierre-btn:hover {
+            transform: scale(1.05);
+            box-shadow: 0 10px 30px rgba(255, 204, 0, 0.4);
+        }
+
+        /* ========== RESPONSIVE ========== */
+        @media (max-width: 768px) {
+            .simbolos-grid, .eval-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .timeline::before {
+                left: 20px;
+            }
+
+            .timeline-item,
+            .timeline-item:nth-child(even) {
+                justify-content: flex-start;
+                padding-left: 50px;
+                padding-right: 0;
+            }
+
+            .timeline-year {
+                left: 20px;
+                transform: translateX(-50%);
+            }
+
+            .prod-step::after {
+                display: none;
+            }
+
+            .nav-dots {
+                right: 15px;
+            }
+
+            .slide {
+                padding: 20px;
+            }
+        }
+
+        /* ========== ANIMATIONS ========== */
+        .fade-in-up {
+            animation: fadeInUp 0.8s ease forwards;
+        }
+
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .stagger-1 { animation-delay: 0.1s; }
+        .stagger-2 { animation-delay: 0.2s; }
+        .stagger-3 { animation-delay: 0.3s; }
+        .stagger-4 { animation-delay: 0.4s; }
+    </style>
+</head>
+<body>
+
+    <div class="presentation-container">
+
+        <!-- SLIDE 1: PORTADA -->
+        <div class="slide slide-portada active" data-slide="0">
+            <div class="portada-content">
+                <div class="sena-logo-anim">
+                    <svg viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg">
+                        <!-- SENA Logosímbolo estilizado -->
+                        <circle cx="100" cy="35" r="25" fill="#39A900"/>
+                        <rect x="45" y="65" width="110" height="30" rx="5" fill="#39A900"/>
+                        <text x="100" y="87" text-anchor="middle" fill="white" font-family="Montserrat" font-weight="800" font-size="20">SENA</text>
+                        <path d="M65 105 L100 160 L135 105" stroke="#39A900" stroke-width="12" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+                        <path d="M45 105 L80 160" stroke="#39A900" stroke-width="12" fill="none" stroke-linecap="round"/>
+                        <path d="M155 105 L120 160" stroke="#39A900" stroke-width="12" fill="none" stroke-linecap="round"/>
+                    </svg>
+                </div>
+                <h1 class="portada-title fade-in-up">SENA</h1>
+                <p class="portada-subtitle fade-in-up stagger-1">Servicio Nacional de Aprendizaje</p>
+                <div class="portada-tagline fade-in-up stagger-2">
+                    Cultura Institucional
+                </div>
+                <p class="fade-in-up stagger-3" style="margin-top: 30px; color: #666; font-size: 1rem;">
+                    Conoce la entidad más querida por los colombianos
+                </p>
+            </div>
+            <div class="scroll-hint">↓</div>
+        </div>
+
+        <!-- SLIDE 2: HISTORIA -->
+        <div class="slide slide-historia" data-slide="1">
+            <div class="timeline-container">
+                <div class="section-header">
+                    <h2>Historia del SENA</h2>
+                    <div class="accent-line"></div>
+                </div>
+                <div class="timeline">
+                    <div class="timeline-item">
+                        <span class="timeline-year">1957</span>
+                        <div class="timeline-content">
+                            <h3>El Inicio de una Idea</h3>
+                            <p>Rodolfo Martínez Tono, economista y abogado cartagenero, desarrolla la idea de crear una organización descentralizada del Estado para la formación profesional, con financiación autónoma.</p>
+                        </div>
+                    </div>
+                    <div class="timeline-item">
+                        <span class="timeline-year">1958</span>
+                        <div class="timeline-content">
+                            <h3>Fundación Oficial</h3>
+                            <p>Se crea el SENA mediante decreto ley. El Dr. Martínez Tono se convierte en su primer director, manteniendo a raya la politiquería y ofreciendo instrucción calificada.</p>
+                        </div>
+                    </div>
+                    <div class="timeline-item">
+                        <span class="timeline-year">1958-1975</span>
+                        <div class="timeline-content">
+                            <h3>Expansión Nacional</h3>
+                            <p>En 17 años se inauguran 87 centros en todo el territorio nacional. Se establecen alianzas con Alemania, Francia, Bélgica, Holanda, Gran Bretaña, Suiza, Italia, España, Canadá y Japón.</p>
+                        </div>
+                    </div>
+                    <div class="timeline-item">
+                        <span class="timeline-year">Hoy</span>
+                        <div class="timeline-content">
+                            <h3>SENA 2026</h3>
+                            <p>La entidad más querida por los colombianos, formando millones de compatriotas con programas técnicos, tecnológicos y complementarios gratuitos.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- SLIDE 3: MISIÓN Y VISIÓN -->
+        <div class="slide slide-mision" data-slide="2">
+            <div class="cards-container">
+                <div class="section-header" style="grid-column: 1 / -1; margin-bottom: 10px;">
+                    <h2>Misión y Visión</h2>
+                    <div class="accent-line"></div>
+                </div>
+                <div class="info-card">
+                    <div class="card-icon">🎯</div>
+                    <h3>Misión</h3>
+                    <p>El SENA está encargado de cumplir la función que le corresponde al Estado de invertir en el desarrollo social y técnico de los trabajadores colombianos, ofreciendo y ejecutando la <strong>formación profesional integral</strong>, para la incorporación y el desarrollo de las personas en actividades productivas que contribuyan al desarrollo social, económico y tecnológico del país.</p>
+                </div>
+                <div class="info-card vision-card">
+                    <div class="card-icon">🚀</div>
+                    <h3>Visión 2026</h3>
+                    <p>El SENA estará a la vanguardia de la cualificación del talento humano, tanto a nivel nacional como internacional. Se logrará a través de la <strong>formación profesional integral, el empleo, el emprendimiento</strong> y el reconocimiento de aprendizajes previos, generando valor público y fortaleciendo la economía campesina, popular, verde y digital.</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- SLIDE 4: SÍMBOLOS -->
+        <div class="slide slide-simbolos" data-slide="3">
+            <div style="max-width: 1000px; width: 100%;">
+                <div class="section-header">
+                    <h2>Símbolos Institucionales</h2>
+                    <div class="accent-line"></div>
+                    <p style="margin-top: 15px; color: #666;">Haz clic en cada símbolo para descubrir su significado</p>
+                </div>
+                <div class="simbolos-grid">
+                    <div class="simbolo-item" onclick="showDetail('escudo')">
+                        <div class="simbolo-svg">
+                            <svg viewBox="0 0 120 120">
+                                <circle cx="60" cy="60" r="50" fill="none" stroke="#39A900" stroke-width="3"/>
+                                <circle cx="60" cy="60" r="35" fill="none" stroke="#FF6B35" stroke-width="8" stroke-dasharray="10,5"/>
+                                <rect x="40" y="45" width="40" height="30" fill="#FFCC00" rx="3"/>
+                                <text x="60" y="65" text-anchor="middle" font-size="12" font-weight="bold" fill="#1A1A1A">SENA</text>
+                                <path d="M60 15 L60 35" stroke="#39A900" stroke-width="4"/>
+                                <path d="M60 85 L60 105" stroke="#39A900" stroke-width="4"/>
+                                <path d="M25 60 L40 60" stroke="#39A900" stroke-width="4"/>
+                                <path d="M80 60 L95 60" stroke="#39A900" stroke-width="4"/>
+                            </svg>
+                        </div>
+                        <h3>Escudo</h3>
+                        <p>Representa los tres sectores económicos</p>
+                    </div>
+                    <div class="simbolo-item" onclick="showDetail('bandera')">
+                        <div class="simbolo-svg">
+                            <svg viewBox="0 0 120 120">
+                                <rect x="10" y="20" width="100" height="70" fill="white" stroke="#ddd" stroke-width="1"/>
+                                <circle cx="60" cy="55" r="25" fill="none" stroke="#39A900" stroke-width="2"/>
+                                <circle cx="60" cy="55" r="15" fill="none" stroke="#FF6B35" stroke-width="4" stroke-dasharray="8,4"/>
+                                <rect x="45" y="48" width="30" height="14" fill="#FFCC00" rx="2"/>
+                                <text x="60" y="58" text-anchor="middle" font-size="8" font-weight="bold">SENA</text>
+                                <line x1="10" y1="20" x2="10" y2="100" stroke="#666" stroke-width="3"/>
+                            </svg>
+                        </div>
+                        <h3>Bandera</h3>
+                        <p>Fondo blanco con el escudo central</p>
+                    </div>
+                    <div class="simbolo-item" onclick="showDetail('logosimbolo')">
+                        <div class="simbolo-svg">
+                            <svg viewBox="0 0 120 120">
+                                <circle cx="60" cy="25" r="18" fill="#39A900"/>
+                                <rect x="25" y="48" width="70" height="22" rx="4" fill="#39A900"/>
+                                <text x="60" y="63" text-anchor="middle" fill="white" font-size="14" font-weight="bold">SENA</text>
+                                <path d="M40 78 L60 110 L80 78" stroke="#39A900" stroke-width="8" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+                                <path d="M25 78 L42 105" stroke="#39A900" stroke-width="7" fill="none" stroke-linecap="round"/>
+                                <path d="M95 78 L78 105" stroke="#39A900" stroke-width="7" fill="none" stroke-linecap="round"/>
+                            </svg>
+                        </div>
+                        <h3>Logosímbolo</h3>
+                        <p>El individuo como centro del proceso</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- SLIDE 5: HIMNO -->
+        <div class="slide slide-himno" data-slide="4">
+            <div class="himno-container">
+                <div class="himno-header">
+                    <h2>Himno del SENA</h2>
+                    <div class="accent-line"></div>
+                    <p style="margin-top: 10px; color: #666; font-size: 0.9rem;">Letra: Luis Alfredo Sarmiento | Música: Daniel Malles</p>
+                </div>
+                <div class="himno-lyrics">
+                    <span class="music-note note-1">♪</span>
+                    <span class="music-note note-2">♫</span>
+                    <div class="lyrics-text">
+                        <p class="coro">Coro</p>
+                        <p>Estudiantes del SENA adelante<br>
+                        Por Colombia luchad con amor<br>
+                        Con el ánimo noble y radiante<br>
+                        Transformémosla en mundo mejor</p>
+                        <br>
+                        <p>De la patria el futuro destino<br>
+                        En las manos del joven está<br>
+                        El trabajo es seguro camino<br>
+                        Que el progreso a Colombia dará</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- SLIDE 6: ORGANIGRAMA -->
+        <div class="slide slide-organigrama" data-slide="5">
+            <div style="max-width: 900px; width: 100%;">
+                <div class="section-header">
+                    <h2>Estructura Organizacional</h2>
+                    <div class="accent-line"></div>
+                </div>
+                <div class="org-chart">
+                    <div class="org-box top">Consejo Directivo Nacional</div>
+                    <div class="org-connector"></div>
+                    <div class="org-box top">Dirección General</div>
+                    <div class="org-connector"></div>
+                    <div class="org-connector-h"></div>
+                    <div class="org-level">
+                        <div class="org-box">Secretaría General</div>
+                        <div class="org-box">Dirección de Formación Profesional</div>
+                        <div class="org-box">Dirección de Empleo</div>
+                        <div class="org-box">Dirección Jurídica</div>
+                        <div class="org-box">Dirección Administrativa y Financiera</div>
+                    </div>
+                    <div class="org-connector"></div>
+                    <div class="org-level">
+                        <div class="org-box">Direcciones Regionales</div>
+                        <div class="org-box">Centros de Formación</div>
+                        <div class="org-box">Comités Técnicos</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- SLIDE 7: EVALUACIÓN -->
+        <div class="slide slide-evaluacion" data-slide="6">
+            <div style="max-width: 1000px; width: 100%;">
+                <div class="section-header">
+                    <h2>Procesos de Evaluación</h2>
+                    <div class="accent-line"></div>
+                </div>
+                <div class="eval-grid">
+                    <div class="eval-card">
+                        <div class="eval-number">1</div>
+                        <h3>Evaluación Diagnóstica</h3>
+                        <p>Se desarrolla al inicio del proceso pedagógico. Evalúa conocimientos previos, aptitudes, expectativas y particularidades del aprendiz.</p>
+                    </div>
+                    <div class="eval-card">
+                        <div class="eval-number">2</div>
+                        <h3>Evaluación Formativa</h3>
+                        <p>Se desarrolla durante todo el proceso. Incorpora retroalimentación transformativa y permite mejorar o reorientar el proceso.</p>
+                    </div>
+                    <div class="eval-card">
+                        <div class="eval-number">3</div>
+                        <h3>Evaluación Sumativa</h3>
+                        <p>Se sitúa al final del proceso pedagógico. Evalúa resultados obtenidos de una serie de procesos que debieron ser desarrollados.</p>
+                    </div>
+                </div>
+                <div style="margin-top: 40px; background: white; padding: 30px; border-radius: 15px; box-shadow: 0 5px 20px rgba(0,0,0,0.06);">
+                    <h3 style="color: var(--sena-green); margin-bottom: 15px; text-align: center;">Evidencias de Aprendizaje</h3>
+                    <div style="display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; text-align: center;">
+                        <div>
+                            <div style="font-size: 30px; margin-bottom: 10px;">📚</div>
+                            <h4 style="color: var(--sena-green); font-size: 1rem;">Conocimiento</h4>
+                            <p style="font-size: 0.85rem; color: #666;">Dominio cognitivo: conceptos, definiciones, teorías</p>
+                        </div>
+                        <div>
+                            <div style="font-size: 30px; margin-bottom: 10px;">⚙️</div>
+                            <h4 style="color: var(--sena-green); font-size: 1rem;">Desempeño</h4>
+                            <p style="font-size: 0.85rem; color: #666;">Técnicas, procedimientos, uso de equipos</p>
+                        </div>
+                        <div>
+                            <div style="font-size: 30px; margin-bottom: 10px;">📦</div>
+                            <h4 style="color: var(--sena-green); font-size: 1rem;">Producto</h4>
+                            <p style="font-size: 0.85rem; color: #666;">Resultados acabados con criterios de calidad</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- SLIDE 8: ETAPA PRODUCTIVA -->
+        <div class="slide slide-productiva" data-slide="7">
+            <div style="max-width: 1100px; width: 100%;">
+                <div class="section-header">
+                    <h2>Etapa Productiva</h2>
+                    <div class="accent-line"></div>
+                    <p style="margin-top: 15px; color: #666;">Alternativas para desarrollar tu etapa productiva (864 horas - 6 meses)</p>
+                </div>
+                <div class="prod-flow">
+                    <div class="prod-step">
+                        <div class="prod-icon">📝</div>
+                        <h4>Contrato de Aprendizaje</h4>
+                        <p>En empresas obligadas y/o voluntarias, incluido el SENA</p>
+                    </div>
+                    <div class="prod-step">
+                        <div class="prod-icon">💼</div>
+                        <h4>Vinculación Laboral</h4>
+                        <p>Contrato laboral en actividades relacionadas con tu programa</p>
+                    </div>
+                    <div class="prod-step">
+                        <div class="prod-icon">🔬</div>
+                        <h4>Proyectos Productivos</h4>
+                        <p>Participación en proyectos SENA o empresas proveedoras</p>
+                    </div>
+                    <div class="prod-step">
+                        <div class="prod-icon">🏛️</div>
+                        <h4>Entidades Estatales / ONG</h4>
+                        <p>Apoyo a instituciones estatales o entidades sin ánimo de lucro</p>
+                    </div>
+                    <div class="prod-step">
+                        <div class="prod-icon">👨‍🏫</div>
+                        <h4>Monitoría</h4>
+                        <p>Apoyo en procesos de formación en especialidades afines</p>
+                    </div>
+                    <div class="prod-step">
+                        <div class="prod-icon">🌐</div>
+                        <h4>Pasantías</h4>
+                        <p>Incluye asesoría a PYMES como alternativa válida</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- SLIDE 9: CIERRE -->
+        <div class="slide slide-cierre" data-slide="8">
+            <div class="cierre-content">
+                <h2>El SENA es Colombia</h2>
+                <p class="cierre-quote">"El SENA es absolutamente necesario para el desarrollo económico y social del país. El SENA es un tesoro que hay que conservar, hay que acrecentar para que Colombia progrese."</p>
+                <p style="margin-bottom: 30px; font-weight: 600;">— Dr. Rodolfo Martínez Tono, Fundador</p>
+                <button class="cierre-btn" onclick="goToSlide(0)">Volver al Inicio ↺</button>
+            </div>
+        </div>
+
+    </div>
+
+    <!-- Navegación -->
+    <div class="nav-dots">
+        <div class="nav-dot active" onclick="goToSlide(0)"></div>
+        <div class="nav-dot" onclick="goToSlide(1)"></div>
+        <div class="nav-dot" onclick="goToSlide(2)"></div>
+        <div class="nav-dot" onclick="goToSlide(3)"></div>
+        <div class="nav-dot" onclick="goToSlide(4)"></div>
+        <div class="nav-dot" onclick="goToSlide(5)"></div>
+        <div class="nav-dot" onclick="goToSlide(6)"></div>
+        <div class="nav-dot" onclick="goToSlide(7)"></div>
+        <div class="nav-dot" onclick="goToSlide(8)"></div>
+    </div>
+
+    <div class="nav-arrows">
+        <button class="arrow-btn" onclick="prevSlide()">←</button>
+        <button class="arrow-btn" onclick="nextSlide()">→</button>
+    </div>
+
+    <div class="slide-counter">
+        <span id="current">1</span> / <span id="total">9</span>
+    </div>
+
+    <!-- Overlay para detalles -->
+    <div class="overlay" id="overlay" onclick="closeDetail()"></div>
+    <div class="simbolo-detail" id="detail">
+        <h3 id="detail-title"></h3>
+        <p id="detail-text"></p>
+        <button class="cierre-btn" style="margin-top: 20px;" onclick="closeDetail()">Cerrar ✕</button>
+    </div>
+
+    <script>
+        let currentSlide = 0;
+        const totalSlides = 9;
+        const slides = document.querySelectorAll('.slide');
+        const dots = document.querySelectorAll('.nav-dot');
+
+        function updateSlides() {
+            slides.forEach((slide, index) => {
+                slide.classList.remove('active', 'prev');
+                if (index === currentSlide) {
+                    slide.classList.add('active');
+                } else if (index < currentSlide) {
+                    slide.classList.add('prev');
+                }
+            });
+
+            dots.forEach((dot, index) => {
+                dot.classList.toggle('active', index === currentSlide);
+            });
+
+            document.getElementById('current').textContent = currentSlide + 1;
+        }
+
+        function nextSlide() {
+            if (currentSlide < totalSlides - 1) {
+                currentSlide++;
+                updateSlides();
+            }
+        }
+
+        function prevSlide() {
+            if (currentSlide > 0) {
+                currentSlide--;
+                updateSlides();
+            }
+        }
+
+        function goToSlide(n) {
+            currentSlide = n;
+            updateSlides();
+        }
+
+        // Keyboard navigation
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'ArrowRight' || e.key === ' ') {
+                e.preventDefault();
+                nextSlide();
+            } else if (e.key === 'ArrowLeft') {
+                e.preventDefault();
+                prevSlide();
+            }
+        });
+
+        // Touch/Swipe support
+        let touchStartX = 0;
+        let touchEndX = 0;
+
+        document.addEventListener('touchstart', (e) => {
+            touchStartX = e.changedTouches[0].screenX;
+        });
+
+        document.addEventListener('touchend', (e) => {
+            touchEndX = e.changedTouches[0].screenX;
+            handleSwipe();
+        });
+
+        function handleSwipe() {
+            if (touchEndX < touchStartX - 50) {
+                nextSlide();
+            }
+            if (touchEndX > touchStartX + 50) {
+                prevSlide();
+            }
+        }
+
+        // Detail popup
+        const detailData = {
+            'escudo': {
+                title: 'El Escudo del SENA',
+                text: 'El escudo representa los tres sectores económicos dentro de los cuales opera el SENA: 1) El piñón - sector industrial, 2) El caduceo - comercio y servicios, 3) El café - sector primario y extractivo. Se otorga como condecoración o conmemoración.'
+            },
+            'bandera': {
+                title: 'La Bandera del SENA',
+                text: 'Su color de fondo es totalmente blanco, representando la pureza y la claridad de propósito. En el centro se encuentra el escudo de la institución, símbolo de identidad y pertenencia.'
+            },
+            'logosimbolo': {
+                title: 'El Logosímbolo',
+                text: 'Representa gráficamente los enfoques de la formación: el individuo es el responsable de su propio proceso de aprendizaje. El camino hacia el horizonte representa el progreso, y simultáneamente forma la figura de una persona en movimiento.'
+            }
+        };
+
+        function showDetail(key) {
+            const data = detailData[key];
+            document.getElementById('detail-title').textContent = data.title;
+            document.getElementById('detail-text').textContent = data.text;
+            document.getElementById('overlay').classList.add('show');
+            document.getElementById('detail').classList.add('show');
+        }
+
+        function closeDetail() {
+            document.getElementById('overlay').classList.remove('show');
+            document.getElementById('detail').classList.remove('show');
+        }
+
+        // Auto-play option (optional, can be removed)
+        // setInterval(() => {
+        //     if (currentSlide < totalSlides - 1) {
+        //         nextSlide();
+        //     }
+        // }, 10000);
+    </script>
+</body>
+</html>
